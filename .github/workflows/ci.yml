@@ -22,10 +22,10 @@ jobs:
             JETSON_NANO_BOARD: ${{ matrix.board }}
             JETSON_NANO_REVISION: ${{ matrix.revision }}
         steps:
-            - uses: actions/checkout@v3
+            - uses: actions/checkout@v6
 
             - name: Set up QEMU
-              uses: docker/setup-qemu-action@v2
+              uses: docker/setup-qemu-action@v3
 
             - name: Build docker image
               run: docker buildx build --platform linux/arm64 -t jetson-nano-image .
